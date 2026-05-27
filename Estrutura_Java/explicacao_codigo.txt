@@ -1,0 +1,116 @@
+======================================================================
+DOCUMENTAÇÃO E EXPLICAÇÃO DO CÓDIGO: ESTRUTURA DE DADOS (FILA)
+======================================================================
+
+Este documento apresenta a explicação detalhada do arquivo 'ExemploFila.java',
+desenvolvido para simular o gerenciamento de uma fila de banco. O código atende
+aos requisitos acadêmicos de implementação de uma estrutura de dados com as
+operações de inserção, leitura, percorrimento, edição e exclusão.
+
+----------------------------------------------------------------------
+1. VISÃO GERAL DO PROGRAMA
+----------------------------------------------------------------------
+O programa adota o conceito FIFO (First In, First Out - Primeiro a Entrar, 
+Primeiro a Sair). Ele utiliza a interface 'Queue' (Fila) do Java, implementada pela
+classe 'LinkedList'. O fluxo principal roda em um loop contínuo de menu, 
+permitindo que o usuário interaja com a fila de forma dinâmica e segura.
+
+----------------------------------------------------------------------
+2. EXPLICAÇÃO FUNÇÃO POR FUNÇÃO (MÉTODOS)
+----------------------------------------------------------------------
+
+● Método: main(String[] args)
+  - O que faz: É o ponto de partida do programa. Controla o fluxo principal
+    através de um menu interativo em um laço de repetição ('while').
+  - Como funciona: Exibe as opções na tela e lê a entrada do usuário através 
+    da classe 'Leitura'. Utiliza uma estrutura 'switch-case' para direcionar
+    o usuário para a função correta.
+  - Segurança: Possui um bloco 'try-catch' interno para capturar o erro 
+    'NumberFormatException'. Isso evita que o programa quebre se o usuário 
+    digitar letras ou símbolos em vez de números inteiros.
+
+● Método: cadastraFila(Queue<String> filaBanco, String cliente)
+  - Operação: INSERÇÃO
+  - O que faz: Adiciona um novo cliente no final da fila.
+  - Como funciona: Utiliza o método '.add(cliente)' nativo da Queue. No 
+    conceito de filas, qualquer elemento novo obrigatoriamente entra na 
+    última posição (retaguarda).
+
+● Método: atendeCliente(Queue<String> filaBanco)
+  - Operação: EXCLUSÃO INDIVIDUAL
+  - O que faz: Remove e realiza o atendimento do primeiro cliente da fila.
+  - Como funciona: Primeiro verifica se a fila está vazia usando '.isEmpty()'.
+    Se não estiver, chama o método '.poll()', que remove o elemento que está
+    na frente da fila (o primeiro) e o retorna para exibição.
+
+● Método: mostraFila(Queue<String> filaBanco)
+  - Operação: PERCORRIMENTO / ITERAÇÃO
+  - O que faz: Passa por todos os elementos da fila e exibe-os organizados
+    por sua ordem de chegada.
+  - Como funciona: Caso a fila não esteja vazia, um laço 'for-each'
+    (for (String cliente : filaBanco)) percorre a estrutura de nó em nó.
+    Uma variável contadora ('posicao') incrementa a cada passada para mostrar
+    visualmente quem é o 1º, 2º, 3º da fila, etc.
+
+● Método: limpaFila(Queue<String> filaBanco)
+  - Operação: EXCLUSÃO EM MASSA
+  - O que faz: Esvazia completamente a fila de uma só vez.
+  - Como funciona: Invoca o método '.clear()', que elimina todos os elementos
+    armazenados na fila instantaneamente.
+
+● Método: proximoCliente(Queue<String> filaBanco)
+  - Operação: LEITURA (Espiar)
+  - O que faz: Permite visualizar quem é a próxima pessoa a ser atendida,
+    sem tirá-la da fila.
+  - Como funciona: Faz a checagem de segurança se está vazia e depois chama
+    o método '.peek()'. O '.peek()' lê o valor do elemento no início da fila
+    mas não altera a estrutura da dados.
+
+● Método: editaFila(Queue<String> filaBanco, String clienteAntigo, String clienteNovo)
+  - Operação: EDIÇÃO / ATUALIZAÇÃO
+  - O que faz: Localiza um cliente pelo nome atual e o substitui por um novo nome.
+  - Como funciona: Usa busca sequencial interna para achar o índice do cliente 
+    antigo e altera o valor usando uma técnica de conversão de tipos (Casting).
+
+----------------------------------------------------------------------
+3. EXPLICAÇÃO DO LINKEDLIST NO MÉTODO DE EDIÇÃO 
+----------------------------------------------------------------------
+Uma das regras teóricas mais rígidas da estrutura de dados do tipo Fila (Queue)
+é que ela NÃO permite acesso, inserção ou edição de elementos que estejam no 
+meio da estrutura. Você só pode interagir com as extremidades: inserir no fim e 
+remover/ler no início.
+
+Por conta disso, a interface 'Queue' do Java é limitada de propósito e não 
+possui métodos como '.indexOf()' (para procurar uma posição) ou '.set()' 
+(para alterar um dado em uma posição específica).
+
+Para resolver essa limitação e atender à exigência de edição do trabalho, 
+foi utilizada a seguinte estratégia lógica:
+
+1. Instanciação Base: No método 'main', a fila foi criada da seguinte forma:
+   Queue<String> filaBanco = new LinkedList<>();
+   Isso significa que, por baixo dos panos, a estrutura real alocada na memória 
+   é uma 'LinkedList' (Lista Encadeada), embora ela esteja se comportando com as 
+   restrições de uma 'Queue'.
+
+2. O Mecanismo de Casting: Dentro do método 'editaFila', é feita uma conversão 
+   explícita de tipo (chamada de Casting):
+   LinkedList<String> listaTemporaria = (LinkedList<String>) filaBanco;
+   
+   Ao fazer isso, nós dizemos ao compilador do Java: "Trate essa fila temporariamente 
+   como a Lista Encadeada que ela realmente é". Isso 'destrava' e libera o acesso 
+   aos métodos internos da 'LinkedList'.
+
+3. Busca e Alteração: 
+   - Usamos 'listaTemporaria.indexOf(clienteAntigo)' para descobrir em qual 
+     posição (índice) o cliente está guardado.
+   - Se o índice for diferente de -1 (significa que o cliente foi encontrado), 
+     usamos 'listaTemporaria.set(index, clienteNovo)', que altera o conteúdo 
+     daquele nó específico no meio da fila sem precisar desempilhar ou destruir 
+     o resto da estrutura.
+
+Conclusão Acadêmica: Essa é uma excelente solução técnica no Java. Na teoria pura,
+filas não se editam, mas na prática de programação orientada a objetos, 
+aproveitamos o polimorfismo e o comportamento da 'LinkedList' para cumprir o 
+enunciado.
+======================================================================
